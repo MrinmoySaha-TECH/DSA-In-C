@@ -50,6 +50,27 @@ void postOrder(struct node *root)
     }
 }
 
+int BST (struct node *root)
+{
+    static struct node *prev = NULL;
+    if (root != NULL)
+    {
+        if (!BST(root->left))
+        {
+            return 0;
+        }
+        if (prev != NULL && root->data <= prev->data)
+        {
+            return 0;
+        }
+        prev = root;
+        return BST(root->right);
+    } else
+    {
+        return 1;
+    }
+}
+
 int main()
 {
     struct node *p = createNode(4);
@@ -63,9 +84,18 @@ int main()
     p1->right = p3;
     p1->left = p4;
 
-    preOrder(p);
+    //preOrder(p);
     // inOrder(p);
     // postOrder(p);
+    inOrder(p);
+    printf("\n");
+    // printf("%d", isBST(p)); 
+    if(BST(p)){
+        printf("This is a bst" );
+    }
+    else{
+        printf("This is not a bst");
+    }
 
     return 0;
 }
